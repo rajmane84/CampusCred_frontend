@@ -19,11 +19,11 @@ export function ApplicantType({
         )}
       </label>
       
-      <div className={`space-y-2 p-3 border rounded-lg ${
+      <div className={`space-x-4 p-3 rounded-lg ${
         errors.applicantType 
           ? "border-red-500 bg-red-50" 
           : "border-gray-300"
-      }`}>
+      } flex`}>
         <label className="flex items-center space-x-3 cursor-pointer">
           <input
             type="radio"

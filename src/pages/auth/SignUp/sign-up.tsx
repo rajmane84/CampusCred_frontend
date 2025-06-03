@@ -97,16 +97,16 @@ function SignUp() {
     <div className="min-h-screen flex justify-center items-center bg-gray-50">
       {!showOtpInput ? (
         <div className="bg-white p-6 rounded-2xl shadow-md max-w-3xl w-full">
-
-          {/* Error */}
-          {isError ? <ErrorMessage error={signupError} /> : ""}
-
-          < div className="flex flex-col items-center p-4">
+          <div className="flex flex-col items-center p-4">
             <h1 className="text-4xl font-bold text-blue-700">CampusCred</h1>
             <p className="text-gray-600 mt-2 text-center">
               Create your account to explore college reviews
             </p>
           </div>
+
+          {/* Error */}
+          {isError ? <ErrorMessage error={signupError} /> : ""}
+
           <form
             onSubmit={handleSubmit(onSubmit)}
             className="grid grid-cols-1 lg:grid-cols-2 gap-6 p-4"
