@@ -1,12 +1,12 @@
 import type { FieldErrors, UseFormRegister } from "react-hook-form";
 import type { SignUpFormData } from "./sign-up";
-import { Eye, EyeClosed  } from 'lucide-react';
+import { Eye, EyeClosed } from "lucide-react";
 
 export const AccountInfo = ({
   register,
   errors,
   showPassword,
-  setShowPassword
+  setShowPassword,
 }: {
   register: UseFormRegister<SignUpFormData>;
   errors: FieldErrors<SignUpFormData>;
@@ -19,14 +19,18 @@ export const AccountInfo = ({
         <label className="block text-gray-700 font-medium mb-1">Username</label>
         <input
           type="text"
-          className={`w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 ${errors.username
+          className={`w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 ${
+            errors.username
               ? "border-red-500 focus:ring-red-200"
               : "border-gray-300 focus:ring-blue-200"
-            }`}
+          }`}
           placeholder="Choose a username"
           {...register("username", {
             required: "Username is required",
-            minLength: { value: 3, message: "Username must be at least 3 characters" },
+            minLength: {
+              value: 3,
+              message: "Username must be at least 3 characters",
+            },
           })}
         />
         {errors.username && (
@@ -39,24 +43,30 @@ export const AccountInfo = ({
         <div className="relative">
           <input
             type={showPassword ? "text" : "password"}
-            className={`w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 ${errors.password
+            className={`w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 ${
+              errors.password
                 ? "border-red-500 focus:ring-red-200"
                 : "border-gray-300 focus:ring-blue-200"
-              }`}
+            }`}
             placeholder="Enter your password"
             {...register("password", {
               required: "Password is required",
-              minLength: { value: 8, message: "Password must be at least 8 characters" },
+              minLength: {
+                value: 8,
+                message: "Password must be at least 8 characters",
+              },
             })}
           />
           <button
             type="button"
             className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700 focus:outline-none"
-            onClick={() => setShowPassword(!showPassword)}
+            onClick={() => {
+              setShowPassword(!showPassword);
+            }}
             aria-label={showPassword ? "Hide password" : "Show password"}
           >
             {showPassword ? (
-              <EyeClosed  className="h-5 w-5" />
+              <EyeClosed className="h-5 w-5" />
             ) : (
               <Eye className="h-5 w-5" />
             )}
@@ -70,10 +80,11 @@ export const AccountInfo = ({
       <div>
         <label className="block text-gray-700 font-medium mb-1">City</label>
         <select
-          className={`w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 ${errors.city
+          className={`w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 ${
+            errors.city
               ? "border-red-500 focus:ring-red-200"
               : "border-gray-300 focus:ring-blue-200"
-            }`}
+          }`}
           defaultValue=""
           {...register("city", {
             required: "City is required",

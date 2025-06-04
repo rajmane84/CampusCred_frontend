@@ -1,5 +1,5 @@
-import { Outlet } from "react-router-dom"
-import { Navbar } from "../components"
+import { Outlet } from "react-router-dom";
+import { Navbar } from "../components";
 
 const Layout = () => {
   return (
@@ -7,7 +7,7 @@ const Layout = () => {
       <Navbar />
       <Outlet />
     </div>
-  )
-}
+  );
+};
 
-export default Layout
+export default Layout;

@@ -1,49 +1,61 @@
 import { useForm } from "react-hook-form";
 import { ErrorMessage } from "../../../components";
 import { signInSchema } from "../../../utils/schemas";
-import type { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "react-router-dom";
 import { GoogleLogin, PersonalInfo } from "./index";
-import { SignInApi } from "../../../utils/axiosInstances";
+import { GoogleLoginApi, SignInApi } from "../../../utils/axiosInstances";
 import { toast } from "react-toastify";
-
-export type SignInFormData = z.infer<typeof signInSchema>;
+import type { SignInResponseData } from "./types";
+import type { SignInFormData } from "./types";
+import axios from "axios";
 
 const SignIn = () => {
-
   const queryClient = useQueryClient();
   const navigate = useNavigate();
 
-  const { register, handleSubmit, formState: { errors } } = useForm<SignInFormData>({
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<SignInFormData>({
     resolver: zodResolver(signInSchema),
     defaultValues: {
       email: "",
-      password: ""
-    }
+      password: "",
+    },
   });
 
   async function handleSignIn(data: SignInFormData): Promise<void> {
-    const response = await SignInApi("/api/v1/users/sign-up", {
+    const response = await axios.post(
+      `${import.meta.env.VITE_BASE_URL}/api/v1/users/login`,
       data,
-      withCredentials: true
-    })
+      {
+        withCredentials: true,
+        headers: { "Content-Type": "application/json" },
+      },
+    );
     console.log(response);
-    // we have to inform the store about the user 
+    // we have to inform the store about the user
     toast.success("SignIn Success");
     navigate("/home");
   }
 
-  const { mutate, isError, isPending, error: signInError } = useMutation({
+  const {
+    mutate,
+    isError,
+    isPending,
+    error: signInError,
+  } = useMutation({
     mutationFn: handleSignIn,
     onSuccess: () => {
       queryClient.invalidateQueries({
         queryKey: ["signin"],
         exact: true,
-      })
-    }
-  })
+      });
+    },
+  });
 
   function onSubmit(data: SignInFormData) {
     mutate(data);
@@ -52,7 +64,6 @@ const SignIn = () => {
   return (
     <div className="min-h-screen flex justify-center items-center bg-gray-50">
       <div className="bg-white p-8 rounded-lg shadow-md max-w-md w-full text-start space-y-4">
-        
         {/* Heading */}
         <div className="space-y-2 text-center">
           <h1 className="text-2xl font-semibold">Login</h1>
@@ -66,7 +77,11 @@ const SignIn = () => {
 
         {/* Form */}
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-          <PersonalInfo register={register} errors={errors} isPending={isPending} />
+          <PersonalInfo
+            register={register}
+            errors={errors}
+            isPending={isPending}
+          />
         </form>
         <div className="relative">
           <div className="absolute inset-0 flex items-center">
@@ -83,14 +98,17 @@ const SignIn = () => {
         <GoogleLogin />
 
         <div className="text-center text-sm text-neutral-600">
-          Don't have an account?{' '}
-          <a href="/sign-up" className="text-blue-500 hover:underline hover:text-blue-600">
+          Don't have an account?{" "}
+          <a
+            href="/sign-up"
+            className="text-blue-500 hover:underline hover:text-blue-600"
+          >
             Sign up
           </a>
         </div>
       </div>
     </div>
-  )
-}
+  );
+};
 
 export default SignIn;

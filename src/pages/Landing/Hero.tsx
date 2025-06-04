@@ -1,5 +1,5 @@
-import React from 'react';
-import { Search } from 'lucide-react';
+import React from "react";
+import { Search } from "lucide-react";
 
 const Hero: React.FC = () => {
   return (
@@ -13,13 +13,14 @@ const Hero: React.FC = () => {
             Find Your Perfect Engineering College
           </h1>
           <p className="text-xl md:text-2xl text-blue-100 mb-8 max-w-2xl">
-            Real reviews from real students. Make informed decisions with insights from alumni and current students.
+            Real reviews from real students. Make informed decisions with
+            insights from alumni and current students.
           </p>
           <div className="relative max-w-xl">
             <div className="flex items-center bg-white rounded-lg shadow-lg overflow-hidden transition-all duration-300 hover:shadow-xl">
-              <input 
-                type="text" 
-                placeholder="Search for colleges, courses, or specializations..." 
+              <input
+                type="text"
+                placeholder="Search for colleges, courses, or specializations..."
                 className="w-full px-4 py-3 text-gray-800 focus:outline-none"
               />
               <button className="bg-blue-600 hover:bg-blue-700 transition-colors p-3 text-white">
@@ -33,16 +34,17 @@ const Hero: React.FC = () => {
           <div className="mt-12 flex flex-wrap gap-4 items-center">
             <div className="flex -space-x-2">
               {[1, 2, 3, 4, 5].map((i) => (
-                <img 
-                  key={i} 
-                  className="inline-block h-10 w-10 rounded-full ring-2 ring-white" 
-                  src={`https://randomuser.me/api/portraits/men/${i + 20}.jpg`} 
+                <img
+                  key={i}
+                  className="inline-block h-10 w-10 rounded-full ring-2 ring-white"
+                  src={`https://randomuser.me/api/portraits/men/${i + 20}.jpg`}
                   alt={`User ${i}`}
                 />
               ))}
             </div>
             <p className="text-blue-100">
-              <span className="font-bold">10,000+</span> students helped in finding their dream college
+              <span className="font-bold">10,000+</span> students helped in
+              finding their dream college
             </p>
           </div>
         </div>

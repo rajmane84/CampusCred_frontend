@@ -1,9 +1,5 @@
 const OtpField = () => {
-  return (
-    <div>
-      OtpField
-    </div>
-  )
-}
+  return <div>OtpField</div>;
+};
 
-export default OtpField
+export default OtpField;

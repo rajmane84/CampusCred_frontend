@@ -1,0 +1,42 @@
+# Build output
+build/
+dist/
+
+# Node modules
+node_modules/
+
+# Coverage reports
+coverage/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Lock files
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+
+# IDE/Editor settings
+.vscode/
+.idea/
+
+# Static assets
+public/
+*.png
+*.jpg
+*.svg
+*.ico
+*.webp
+*.mp4
+*.woff
+*.woff2
+
+# Ignore config files (optional)
+*.config.js
+*.config.cjs
+*.config.ts
+
+# Git files
+.git/

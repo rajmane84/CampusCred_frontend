@@ -5,11 +5,4 @@ import LandingPage from "./LandingPage";
 import Home from "./Home";
 import Layout from "./Layout";
 
-export {
-    SignIn,
-    SignUp,
-    Error,
-    Home,
-    LandingPage,
-    Layout
-}
+export { SignIn, SignUp, Error, Home, LandingPage, Layout };

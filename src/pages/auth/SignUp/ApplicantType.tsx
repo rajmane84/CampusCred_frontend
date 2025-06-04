@@ -3,7 +3,7 @@ import type { SignUpFormData } from "./sign-up";
 
 export function ApplicantType({
   register,
-  errors
+  errors,
 }: {
   register: UseFormRegister<SignUpFormData>;
   errors: FieldErrors<SignUpFormData>;
@@ -18,20 +18,20 @@ export function ApplicantType({
           </span>
         )}
       </label>
-      
+
       <div className={`space-x-4 p-3 rounded-lg flex`}>
         <label className="flex items-center space-x-3 cursor-pointer">
           <input
             type="radio"
             value="admission seeker"
             className="h-4 w-4 text-blue-600 focus:ring-blue-500"
-            {...register("applicantType", { 
-              required: "Please select an applicant type" 
+            {...register("applicantType", {
+              required: "Please select an applicant type",
             })}
           />
           <span className="text-gray-700">Admission Seeker</span>
         </label>
-        
+
         <label className="flex items-center space-x-3 cursor-pointer">
           <input
             type="radio"

@@ -4,10 +4,4 @@ import { ApplicantType } from "./ApplicantType";
 import OtpField from "../OtpField";
 import SignUp from "./sign-up";
 
-export {
-    PersonalInfo,
-    AccountInfo,
-    ApplicantType,
-    OtpField,
-    SignUp
-}
+export { PersonalInfo, AccountInfo, ApplicantType, OtpField, SignUp };
