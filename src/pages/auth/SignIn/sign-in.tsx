@@ -4,10 +4,10 @@ import { signInSchema } from "../../../utils/schemas";
 import type { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { GoogleLoginApi, SignInApi } from "../../../utils/axiosInstances";
 import { useNavigate } from "react-router-dom";
-import { useGoogleLogin } from "@react-oauth/google";
-import { PersonalInfo } from "./index";
+import { GoogleLogin, PersonalInfo } from "./index";
+import { SignInApi } from "../../../utils/axiosInstances";
+import { toast } from "react-toastify";
 
 export type SignInFormData = z.infer<typeof signInSchema>;
 
@@ -30,30 +30,10 @@ const SignIn = () => {
       withCredentials: true
     })
     console.log(response);
+    // we have to inform the store about the user 
+    toast.success("SignIn Success");
     navigate("/home");
   }
-
-  async function googleResponse(authResult: any) {
-    try {
-      if (authResult['code']) {
-        const code = authResult["code"];
-        const response = await GoogleLoginApi(`/google?code=${code}`);
-
-        const { accessToken } = response.data.data;
-        localStorage.setItem("accessToken", accessToken);
-        //need to inform the store too
-        navigate("/home");
-      }
-    } catch (error) {
-      console.log(error);
-    }
-  }
-
-  const googleLogin = useGoogleLogin({
-    onSuccess: googleResponse,
-    onError: googleResponse,
-    flow: "auth-code"
-  })
 
   const { mutate, isError, isPending, error: signInError } = useMutation({
     mutationFn: handleSignIn,
@@ -66,7 +46,6 @@ const SignIn = () => {
   })
 
   function onSubmit(data: SignInFormData) {
-    console.log(data);
     mutate(data);
   }
 
@@ -100,14 +79,8 @@ const SignIn = () => {
           </div>
         </div>
 
-        <button
-          onClick={googleLogin}
-          type="button"
-          className="w-full py-2 px-4 rounded-md border border-neutral-800 text-black font-medium 
-          hover:bg-neutral-400 transition-colors focus:outline-none focus:ring-1 focus:ring-offset-1 focus:ring-neutral-300 focus:ring-offset-neutral-500"
-        >
-          Login with Google
-        </button>
+        {/* Google Login */}
+        <GoogleLogin />
 
         <div className="text-center text-sm text-neutral-600">
           Don't have an account?{' '}
