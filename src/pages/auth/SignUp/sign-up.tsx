@@ -10,6 +10,7 @@ import { PersonalInfo } from "./PersonalInfo"
 import { ApplicantType } from "./ApplicantType"
 import { AccountInfo } from "./AccountInfo"
 import ErrorMessage from "../../../components/ErrorMessage"
+import { Link } from "react-router-dom"
 
 export type SignUpFormData = z.infer<typeof signUpSchema>;
 
@@ -157,6 +158,13 @@ function SignUp() {
               </div>
             </div>
           </form>
+
+          <div className="text-center text-sm text-neutral-600">
+                    Already have an account?{' '}
+                    <Link to="/sign-in" className="text-blue-500 hover:text-blue-600 hover:underline">
+                        Login
+                    </Link>
+                </div>
         </div>
       ) : <OtpField />}
 

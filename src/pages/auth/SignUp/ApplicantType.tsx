@@ -13,17 +13,13 @@ export function ApplicantType({
       <label className="block text-gray-700 font-medium mb-1">
         Applicant Type
         {errors.applicantType && (
-          <span className="ml-1 text-red-600 text-sm font-normal">
-            ({errors.applicantType.message})
+          <span className="ml-2 text-red-600 text-sm font-normal">
+            Applicant Type is Required
           </span>
         )}
       </label>
       
-      <div className={`space-x-4 p-3 rounded-lg ${
-        errors.applicantType 
-          ? "border-red-500 bg-red-50" 
-          : "border-gray-300"
-      } flex`}>
+      <div className={`space-x-4 p-3 rounded-lg flex`}>
         <label className="flex items-center space-x-3 cursor-pointer">
           <input
             type="radio"

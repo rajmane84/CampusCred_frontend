@@ -13,3 +13,7 @@ export const SignInApi = axios.create({
         'Content-Type': 'application/json'
     }
 })
+
+export const GoogleLoginApi = axios.create({
+    baseURL: "http://localhost:8000/auth",
+})
